@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "ignoreDeprecations": "6.0",
+    "baseUrl": ".",
+    "paths": {
+      "@shared/metrics": ["packages/shared/metrics/src/index.ts"],
+      "@shared/playwright": ["packages/shared/playwright/src/index.ts"],
+      "@domain/reddit": ["packages/domain/reddit/src/index.ts"]
+    }
+  }
+}

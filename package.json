@@ -1,0 +1,25 @@
+{
+  "name": "agentic-e2e-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "build": "nx run-many -t build --all",
+    "typecheck": "nx run-many -t typecheck --all",
+    "lint": "nx run-many -t lint --all",
+    "e2e": "nx e2e reddit-e2e-raw"
+  },
+  "devDependencies": {
+    "@eslint/js": "latest",
+    "@nx/eslint-plugin": "latest",
+    "@nx/js": "latest",
+    "@nx/playwright": "latest",
+    "@playwright/test": "latest",
+    "@types/node": "latest",
+    "eslint": "latest",
+    "nx": "latest",
+    "typescript": "latest",
+    "typescript-eslint": "latest"
+  }
+}
