@@ -16,6 +16,7 @@
     "@nx/js": "latest",
     "@nx/playwright": "latest",
     "@playwright/test": "latest",
+    "@types/node": "latest",
     "eslint": "latest",
     "nx": "latest",
     "typescript": "latest",
