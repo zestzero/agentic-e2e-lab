@@ -1,0 +1,27 @@
+{
+  "name": "domain-reddit",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "packages/domain/reddit/src",
+  "tags": ["scope:domain", "domain:reddit", "type:util"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p packages/domain/reddit/tsconfig.json"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p packages/domain/reddit/tsconfig.json --noEmit"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint packages/domain/reddit/**/*.ts"
+      }
+    }
+  }
+}
