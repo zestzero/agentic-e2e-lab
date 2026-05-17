@@ -28,6 +28,12 @@
       "options": {
         "command": "playwright test -c apps/reddit-e2e-raw/playwright.config.ts"
       }
+    },
+    "e2e:smoke": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "playwright test -c apps/reddit-e2e-raw/playwright.smoke.config.ts"
+      }
     }
   }
 }
