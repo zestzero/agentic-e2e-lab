@@ -1,13 +1,22 @@
 import type { Locator, Page } from '@playwright/test';
 
 export async function findFirstVisible(page: Page, selectors: readonly string[]): Promise<Locator> {
-  for (const selector of selectors) {
-    const locator = page.locator(selector).first();
+  const errors: string[] = [];
 
-    if (await locator.isVisible().catch(() => false)) {
-      return locator;
+  for (const selector of selectors) {
+    const locator = page.locator(selector).filter({ visible: true }).first();
+
+    try {
+      if (await locator.isVisible()) {
+        return locator;
+      }
+    } catch (error) {
+      errors.push(`${selector}: ${error instanceof Error ? error.message : String(error)}`);
     }
   }
 
-  throw new Error(`No visible locator found. Tried selectors: ${selectors.join(', ')}`);
+  const attemptedSelectors = selectors.join(', ');
+  const errorDetails = errors.length > 0 ? ` Errors: ${errors.join(' | ')}` : '';
+
+  throw new Error(`No visible locator found. Tried selectors: ${attemptedSelectors}.${errorDetails}`);
 }
