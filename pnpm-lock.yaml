@@ -39,6 +39,8 @@ importers:
         specifier: latest
         version: 8.59.3(eslint@10.4.0)(typescript@6.0.3)
 
+  apps/reddit-e2e-raw: {}
+
   packages/domain/reddit: {}
 
   packages/shared/metrics: {}
