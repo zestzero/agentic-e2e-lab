@@ -6,6 +6,6 @@
     "noEmit": true,
     "types": ["node", "@playwright/test"]
   },
-  "include": ["src/**/*.ts", "playwright.config.ts"],
+  "include": ["src/**/*.ts", "playwright*.config.ts"],
   "exclude": ["dist", "node_modules"]
 }

@@ -21,7 +21,12 @@ pnpm run typecheck
 pnpm run build
 pnpm run lint
 pnpm run e2e
+pnpm run e2e:smoke
 ```
+
+`pnpm run e2e` runs deterministic local tests only.
+
+`pnpm run e2e:smoke` runs live Reddit smoke tests. Smoke tests are best-effort and may fail because of Reddit network behavior, anti-bot behavior, cookie/consent prompts, UI changes, or rate limiting.
 
 ## Dependency Boundaries
 
