@@ -1,0 +1,47 @@
+{
+  "id": "ops-dashboard-with-bdd-authoring",
+  "variant": "with-bdd",
+  "description": "Agent authors the same deterministic Playwright tests with the ops dashboard BDD feature supplied upfront.",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a coding agent working in a local Nx TypeScript monorepo. Add deterministic Playwright coverage for a complex SaaS operations dashboard. Do not call external services."
+    },
+    {
+      "role": "user",
+      "content": "Write end-to-end tests for the new operations dashboard app. Use the following BDD feature as the source of truth.\n\nFeature: SaaS operations dashboard incident response\n\n  Background:\n    Given the deterministic ops dashboard data is loaded\n    And the operator opens the dashboard\n\n  Scenario: Dashboard renders seeded metrics\n    Then the metrics rail shows Open incidents as 8\n    And the metrics rail shows MTTR as 42m\n    And the metrics rail shows Deploy health as 96.8%\n    And the metrics rail shows SLA at risk as 3\n\n  Scenario: Filter incidents by search text and status\n    When the operator searches for \"Search\"\n    And the operator filters incidents by \"open\"\n    Then the incident table shows \"Search indexing backlog\"\n    And the incident table does not show \"Checkout latency above threshold\"\n\n  Scenario: Select an incident to review details\n    When the operator selects \"Checkout latency above threshold\"\n    Then the detail panel shows \"Checkout latency above threshold\"\n    And the detail panel shows \"Enterprise checkout flows see p95 latency above 2.4 seconds.\"\n\n  Scenario: Commander creates an escalation\n    When the operator switches to commander role\n    And the operator submits an empty escalation form\n    Then the summary field reports that it is required\n    When the operator enters escalation summary \"Page database owner\"\n    And the operator assigns the escalation to \"Maya Chen\"\n    And the operator submits the escalation form\n    Then the dashboard confirms \"Escalation created for Checkout latency above threshold\""
+    },
+    {
+      "role": "assistant",
+      "content": "I will map each BDD scenario to one deterministic Playwright test and use the domain locator hints for stable selectors."
+    },
+    {
+      "role": "tool",
+      "name": "shell",
+      "content": "sed -n '1,220p' packages/domain/ops-dashboard/src/locators.ts && sed -n '1,220p' packages/domain/ops-dashboard/src/data.ts"
+    },
+    {
+      "role": "assistant",
+      "content": "The BDD scenarios align with the exported locators and seeded data. I will implement the four tests directly: metrics, filtered table, selected detail panel, and escalation validation plus confirmation."
+    },
+    {
+      "role": "tool",
+      "name": "editor",
+      "content": "Created apps/ops-dashboard/src/tests/dashboard.spec.ts with four Playwright tests matching the BDD feature."
+    },
+    {
+      "role": "tool",
+      "name": "shell",
+      "content": "pnpm exec nx e2e ops-dashboard"
+    },
+    {
+      "role": "tool",
+      "name": "shell",
+      "content": "Running 4 tests using 4 workers\n  ok 1 dashboard renders seeded metrics\n  ok 2 incident filtering changes table rows\n  ok 3 selecting an incident opens the detail panel\n  ok 4 escalation form validates required fields and creates a visible confirmation"
+    },
+    {
+      "role": "assistant",
+      "content": "The deterministic dashboard tests now implement the supplied BDD feature without external network access."
+    }
+  ]
+}

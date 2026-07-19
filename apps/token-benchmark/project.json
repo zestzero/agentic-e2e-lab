@@ -1,0 +1,39 @@
+{
+  "name": "token-benchmark",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/token-benchmark/src",
+  "tags": ["scope:app", "type:benchmark"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/token-benchmark/tsconfig.json"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/token-benchmark/tsconfig.json --noEmit"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint \"apps/token-benchmark/**/*.ts\""
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm exec nx build shared-metrics && tsc -p apps/token-benchmark/tsconfig.json && node --test \"dist/apps/token-benchmark/apps/token-benchmark/src/**/*.test.js\""
+      }
+    },
+    "benchmark": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm exec nx build shared-metrics && tsc -p apps/token-benchmark/tsconfig.json && node dist/apps/token-benchmark/apps/token-benchmark/src/cli.js"
+      }
+    }
+  }
+}

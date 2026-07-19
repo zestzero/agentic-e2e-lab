@@ -1,0 +1,33 @@
+{
+  "name": "ops-dashboard",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/ops-dashboard/src",
+  "tags": ["scope:app", "type:frontend", "domain:ops-dashboard"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm --dir apps/ops-dashboard exec vite build --config vite.config.ts"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/ops-dashboard/tsconfig.json --noEmit"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint \"apps/ops-dashboard/**/*.{ts,tsx}\""
+      }
+    },
+    "e2e": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "playwright test -c apps/ops-dashboard/playwright.config.ts"
+      }
+    }
+  }
+}

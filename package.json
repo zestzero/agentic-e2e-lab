@@ -4,12 +4,17 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@9.0.0",
+  "dependencies": {
+    "@shared/metrics": "workspace:*"
+  },
   "scripts": {
     "build": "nx run-many -t build --all",
     "typecheck": "nx run-many -t typecheck --all",
     "lint": "nx run-many -t lint --all",
-    "e2e": "nx e2e reddit-e2e-raw",
-    "e2e:smoke": "nx e2e:smoke reddit-e2e-raw"
+    "test": "nx test token-benchmark",
+    "e2e": "nx run-many -t e2e --projects=reddit-e2e-raw,ops-dashboard",
+    "e2e:smoke": "nx e2e:smoke reddit-e2e-raw",
+    "benchmark:tokens": "nx benchmark token-benchmark"
   },
   "devDependencies": {
     "@eslint/js": "latest",

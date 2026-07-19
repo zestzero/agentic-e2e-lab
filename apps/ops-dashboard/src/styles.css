@@ -1,0 +1,450 @@
+:root {
+  color: #17211f;
+  background: #f4f6f3;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: #13201d;
+  color: #f7fbf8;
+  padding: 24px 18px;
+}
+
+.brand {
+  color: #7ff0bd;
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 32px;
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 6px;
+}
+
+.sidebar a {
+  border-radius: 6px;
+  color: #d9e5df;
+  padding: 10px 12px;
+  text-decoration: none;
+}
+
+.sidebar a[aria-current='page'] {
+  background: #263934;
+  color: #ffffff;
+}
+
+.workspace {
+  display: grid;
+  gap: 20px;
+  padding: 22px;
+}
+
+.topbar,
+.section-head,
+.role-switch,
+.filters,
+.content-grid,
+.detail-list {
+  display: flex;
+}
+
+.topbar,
+.section-head {
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eyebrow,
+.section-head p,
+.detail-list dt,
+.metric span {
+  color: #61706b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 2.4vw, 2.4rem);
+}
+
+h2 {
+  font-size: 1rem;
+}
+
+.role-switch {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #dbe3de;
+  border-radius: 8px;
+  gap: 4px;
+  padding: 6px;
+}
+
+.role-switch span {
+  color: #61706b;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0 8px;
+}
+
+.role-switch button,
+.incident-console td button,
+.escalation-panel button {
+  border: 0;
+  cursor: pointer;
+}
+
+.role-switch button {
+  background: transparent;
+  border-radius: 6px;
+  color: #52605c;
+  padding: 8px 10px;
+}
+
+.role-switch button.active {
+  background: #1d7762;
+  color: #ffffff;
+}
+
+.metrics {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.metric,
+.incident-console,
+.detail-panel,
+.escalation-panel,
+.activity-feed {
+  background: #ffffff;
+  border: 1px solid #dbe3de;
+  border-radius: 8px;
+}
+
+.metric {
+  display: grid;
+  gap: 8px;
+  min-height: 112px;
+  padding: 16px;
+}
+
+.metric strong {
+  font-size: 1.8rem;
+}
+
+.metric small {
+  color: #61706b;
+}
+
+.metric.good {
+  border-top: 4px solid #22935f;
+}
+
+.metric.warn {
+  border-top: 4px solid #d2a127;
+}
+
+.metric.bad {
+  border-top: 4px solid #cf4d45;
+}
+
+.metric.neutral {
+  border-top: 4px solid #4c79c4;
+}
+
+.content-grid {
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.incident-console {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.incident-console .section-head,
+.detail-panel,
+.escalation-panel,
+.activity-feed {
+  padding: 18px;
+}
+
+.filters {
+  align-items: end;
+  gap: 10px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+}
+
+label span {
+  color: #51615c;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+input,
+select {
+  background: #fbfcfb;
+  border: 1px solid #cfd8d3;
+  border-radius: 6px;
+  color: #17211f;
+  min-height: 38px;
+  padding: 8px 10px;
+}
+
+input:disabled,
+select:disabled,
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  border-top: 1px solid #e4ebe7;
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: #64736f;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+tr.selected {
+  background: #eef8f3;
+}
+
+td button {
+  background: transparent;
+  color: #17211f;
+  display: block;
+  font-weight: 800;
+  padding: 0;
+  text-align: left;
+}
+
+td span {
+  color: #65736f;
+  display: block;
+  font-size: 0.82rem;
+  margin-top: 3px;
+}
+
+.status {
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 6px 8px;
+}
+
+.status.open {
+  background: #ffe9dc;
+  color: #9a3d18;
+}
+
+.status.investigating {
+  background: #fff3bf;
+  color: #765400;
+}
+
+.status.mitigated {
+  background: #d9f7ea;
+  color: #116047;
+}
+
+.status.resolved {
+  background: #e6edf8;
+  color: #315f9b;
+}
+
+.detail-stack {
+  display: grid;
+  flex: 0 0 390px;
+  gap: 14px;
+}
+
+.compact {
+  align-items: flex-start;
+}
+
+.impact {
+  color: #32403c;
+  line-height: 1.45;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0;
+}
+
+.chips span {
+  background: #eef1ef;
+  border-radius: 999px;
+  color: #4c5a56;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 8px;
+}
+
+.detail-list {
+  border-bottom: 1px solid #e4ebe7;
+  border-top: 1px solid #e4ebe7;
+  gap: 18px;
+  padding: 12px 0;
+}
+
+.detail-list dd {
+  margin: 4px 0 0;
+}
+
+.timeline {
+  color: #33413d;
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding-left: 20px;
+}
+
+.escalation-panel form {
+  display: grid;
+  gap: 12px;
+}
+
+.escalation-panel button {
+  background: #1d7762;
+  border-radius: 6px;
+  color: #ffffff;
+  font-weight: 800;
+  min-height: 40px;
+  padding: 10px 12px;
+}
+
+.field-error {
+  color: #b6312e;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.confirmation {
+  background: #e6f8ef;
+  border: 1px solid #a7dec2;
+  border-radius: 6px;
+  color: #155d43;
+  font-weight: 700;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+}
+
+.activity-feed ul {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding-left: 20px;
+}
+
+@media (max-width: 1050px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 18px;
+  }
+
+  .brand {
+    margin: 0;
+  }
+
+  .sidebar nav {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .content-grid {
+    display: grid;
+  }
+
+  .detail-stack {
+    flex-basis: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .workspace {
+    padding: 14px;
+  }
+
+  .topbar,
+  .section-head,
+  .filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .incident-console {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 720px;
+  }
+}
