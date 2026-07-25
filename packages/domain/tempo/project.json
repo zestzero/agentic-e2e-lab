@@ -1,0 +1,27 @@
+{
+  "name": "domain-tempo",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "sourceRoot": "packages/domain/tempo/src",
+  "tags": ["scope:domain", "domain:tempo", "type:util"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p packages/domain/tempo/tsconfig.json"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p packages/domain/tempo/tsconfig.json --noEmit"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint packages/domain/tempo/**/*.ts"
+      }
+    }
+  }
+}

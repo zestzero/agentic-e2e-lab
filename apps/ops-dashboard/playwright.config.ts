@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 const appDir = fileURLToPath(new URL('.', import.meta.url));
 
 export default defineConfig({
-  testDir: './src/tests',
+  testDir: './src/tests/reference',
   fullyParallel: true,
   forbidOnly: true,
   retries: 0,

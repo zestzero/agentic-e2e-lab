@@ -1,15 +1,22 @@
 import { expect, test } from '@playwright/test';
-import { opsDashboardLocators, opsIncidents, opsMetrics } from '@domain/ops-dashboard';
+import { opsDashboardLocators } from '@domain/ops-dashboard';
 
 test('dashboard renders seeded metrics', async ({ page }) => {
   await page.goto('/');
 
-  for (const metric of opsMetrics) {
-    await expect(page.getByText(metric.label)).toBeVisible();
-    await expect(page.getByText(metric.value, { exact: true })).toBeVisible();
+  const expectedMetrics = [
+    ['Open incidents', '8'],
+    ['MTTR', '42m'],
+    ['Deploy health', '96.8%'],
+    ['SLA at risk', '3']
+  ] as const;
+
+  for (const [label, value] of expectedMetrics) {
+    await expect(page.getByText(label)).toBeVisible();
+    await expect(page.getByText(value, { exact: true })).toBeVisible();
   }
 
-  await expect(page.locator('[data-testid^="incident-row-"]')).toHaveCount(opsIncidents.length);
+  await expect(page.locator('[data-testid^="incident-row-"]')).toHaveCount(5);
 });
 
 test('incident filtering changes table rows', async ({ page }) => {

@@ -1,76 +1,99 @@
 # Agentic E2E Lab
 
-A local-first research framework for experimenting with AI-assisted end-to-end testing strategies.
+A local-first research workspace for controlled experiments in AI-assisted end-to-end test authoring.
 
-## Current Scope
+## Research Question
 
-This repository provides a local-first Nx + pnpm TypeScript scaffold for deterministic E2E research and token-usage comparison experiments.
+The primary experiment tests this hypothesis:
 
-Current projects:
+> Providing complete BDD scenarios reduces the tokens an agent needs to produce a behaviorally complete E2E test suite.
 
-- `apps/reddit-e2e-raw` — deterministic local Playwright app shell
-- `apps/ops-dashboard` — Vite + React SaaS operations dashboard for complex deterministic workflow testing
-- `apps/token-benchmark` — local transcript token-estimation benchmark CLI
-- `packages/shared/playwright` — reusable Playwright helpers
-- `packages/shared/metrics` — shared metric contracts and deterministic transcript token-estimation helpers
+This repository does not assume that the hypothesis is true. A complete experiment may support it, contradict it, produce mixed evidence, or remain inconclusive.
+
+The controlled variables are the subject snapshot, Codex model and reasoning level, permissions, task wording, generated-test path, repair feedback, trial count, and hidden quality oracle. The experimental condition changes only whether the task includes a complete Gherkin feature.
+
+## Experimental Subjects
+
+- `apps/ops-dashboard` — complex Vite/React incident-response workspace
+- `apps/tempo-marketing` — simple Vite/React marketing site with Home, Products, Pricing, and Contact routes
+
+Both subjects are deterministic and local. They use seeded content and avoid external network requests, login, cookies, analytics, and third-party assets.
+
+The experiment runs three trials with BDD and three without BDD for each subject: 12 independent trials in total. Every trial may use one authoring turn and up to two evaluator-guided repair turns.
+
+## Quality-Adjusted Token Measurement
+
+The primary metric is **tokens to qualification**, not tokens from an arbitrary single response.
+
+A generated Playwright suite qualifies only when it:
+
+1. changes only the allowed generated-test path;
+2. passes against the correct application;
+3. kills every hidden behavior mutation for that subject; and
+4. does not inspect source files, run subprocesses, call external services, or use skipped/focused tests to game the evaluator.
+
+Provider-reported input and output tokens are summed across every attempted turn. Cached-input and reasoning-output counts are reported separately rather than double-counted. Failed trials retain `tokensSpent` but have no `tokensToQualification`.
+
+Comparative medians and effect sizes are produced only when all 12 trials qualify. With three repetitions per condition and subject, conclusions are descriptive rather than claims of statistical significance or universal causation.
+
+## Projects
+
+- `apps/agent-benchmark` — isolated subject exporter, Codex runner, repair loop, mutation evaluator, and research report generator
+- `apps/token-benchmark` — illustrative deterministic transcript-fixture estimator
+- `apps/ops-dashboard` — complex benchmark subject and deterministic reference tests
+- `apps/tempo-marketing` — simple four-page benchmark subject and deterministic reference tests
+- `apps/reddit-e2e-raw` — deterministic Reddit-like local page plus optional live smoke coverage
+- `packages/shared/playwright` — domain-agnostic Playwright helpers
+- `packages/shared/metrics` — metric contracts, fixture token estimation, and experiment calculations
+- `packages/domain/ops-dashboard` — neutral Ops data and locator metadata
+- `packages/domain/tempo` — neutral Tempo content, pricing, routes, and locator metadata
 - `packages/domain/reddit` — Reddit domain metadata
-- `packages/domain/ops-dashboard` — seeded dashboard incidents, users, locators, scenarios, and BDD feature text
 
-The deterministic apps avoid external network access, login, cookies, or anti-bot behavior. Live Reddit coverage remains explicit smoke coverage only.
-
-## Ops Dashboard Example
-
-`apps/ops-dashboard` is the complex website example for comparing agentic E2E authoring workflows. It is a dense SaaS operations workspace with:
-
-- seeded summary metrics
-- sidebar navigation
-- incident search and status filtering
-- incident table and detail panel
-- role toggle
-- commander escalation form with validation and confirmation state
-- activity feed
-
-All workflow data is deterministic and comes from `packages/domain/ops-dashboard`.
+BDD features, evaluator mutations, reference tests, and benchmark prompts are excluded from the neutral repositories shown to experimental agents.
 
 ## Commands
 
 ```bash
 pnpm install --reporter=silent
 pnpm run typecheck
-pnpm run build
 pnpm run lint
+pnpm run build
 pnpm run test
 pnpm run e2e
 pnpm run e2e:smoke
 pnpm run benchmark:tokens
+pnpm run benchmark:agents -- --dry-run
+pnpm run benchmark:agents -- --confirm-spend
 ```
 
-`pnpm run typecheck`, `pnpm run lint`, and `pnpm run build` run across all Nx projects.
+- `typecheck`, `lint`, and `build` run across all Nx projects.
+- `test` runs deterministic token and agent-benchmark unit tests.
+- `e2e` runs local Reddit-like, Ops Dashboard, and Tempo reference Playwright suites.
+- `e2e:smoke` runs best-effort live Reddit coverage and is not required deterministic evidence.
+- `benchmark:agents -- --dry-run` validates prompt parity, subject isolation, test discovery, reference suites, and every mutation without model calls.
+- `benchmark:agents -- --confirm-spend` performs the guarded 12-trial Codex experiment and consumes Codex usage.
 
-`pnpm run test` runs the token benchmark unit tests.
+Run the deterministic checks and dry run before starting paid trials. Raw prompts, JSONL, generated tests, stderr, and evaluator logs remain local under `.context/agent-benchmark/`. Only a complete sanitized summary may be written under `docs/benchmarks/bdd-token-efficiency/`.
 
-`pnpm run e2e` runs deterministic local Playwright tests only, including the Reddit-like local page and the ops dashboard app.
+## Illustrative Fixture Benchmark
 
-`pnpm run e2e:smoke` runs live Reddit smoke tests. Smoke tests are best-effort and may fail because of Reddit network behavior, anti-bot behavior, cookie/consent prompts, UI changes, or rate limiting.
+`pnpm run benchmark:tokens` reads curated transcript fixtures from `apps/token-benchmark/fixtures`, applies a deterministic local estimator, and writes `.context/token-benchmark/latest.json` plus `.context/token-benchmark/latest.md`.
 
-`pnpm run benchmark:tokens` reads checked-in transcript fixtures from `apps/token-benchmark/fixtures`, estimates all role/name/content tokens locally, and writes `.context/token-benchmark/latest.json` plus `.context/token-benchmark/latest.md`. These estimates are deterministic comparison numbers, not provider billing numbers.
-
-## Token Benchmark Result
-
-The current checked-in transcript fixtures compare full agent conversations for writing the same ops dashboard Playwright coverage with and without BDD guidance.
-
-Latest local benchmark result:
+The current fixture result estimates:
 
 | Variant | Fixtures | Messages | Characters | Estimated tokens |
 | --- | ---: | ---: | ---: | ---: |
 | Without BDD | 1 | 15 | 2903 | 657 |
 | With BDD | 1 | 9 | 2743 | 532 |
 
-| Comparison | Estimated token delta | Percentage delta |
-| --- | ---: | ---: |
-| With BDD vs without BDD | -125 | -19.03% |
+That 19.03% fixture delta is illustrative only. The transcripts are curated, the counts are local estimates, and the result is not evidence that BDD reduces real agent usage. The controlled agent experiment is the evidentiary path.
 
-This means the checked-in with-BDD transcript fixture uses 125 fewer estimated tokens than the without-BDD fixture for the same target coverage. The estimate is deterministic and local; it is not a provider billing measurement.
+## Verdict Rules
+
+- **Supports hypothesis:** every trial qualifies and BDD lowers median tokens to qualification on both subjects.
+- **Mixed evidence:** every trial qualifies but BDD lowers the median on only one subject.
+- **Inconclusive:** any trial fails to qualify or a runner failure prevents a complete comparison.
+- **Does not support hypothesis:** every trial qualifies and BDD has equal or higher medians on both subjects.
 
 ## Dependency Boundaries
 
@@ -81,20 +104,13 @@ apps/* -> packages/domain/* -> packages/shared/*
 apps/* -> packages/shared/*
 ```
 
-Rules:
-
-- Shared packages must not import from apps.
-- Domain packages must not import from apps.
-- Reddit-specific metadata belongs in `packages/domain/reddit` or Reddit apps.
-- Ops dashboard metadata belongs in `packages/domain/ops-dashboard` or the ops dashboard app.
-- Domain-agnostic helpers belong in `packages/shared/*`.
-- Metrics contracts should remain dependency-light.
-- Transcript token-estimation logic belongs in `packages/shared/metrics`.
+Shared and domain packages must not import applications. Domain-specific UI metadata belongs in the relevant domain package or app; benchmark-only BDD and oracle material stays in `apps/agent-benchmark`.
 
 ## Deferred Work
 
-- live Reddit smoke tests
-- AI provider integration
+- larger trial counts and inferential statistics
+- additional website subjects
+- live-site benchmark subjects
 - semantic repair
 - reporting dashboards
-- CI pipeline
+- CI execution of paid trials

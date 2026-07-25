@@ -1,4 +1,6 @@
 .worktrees/
+.superpowers/
+.context/
 node_modules/
 .nx/
 dist/

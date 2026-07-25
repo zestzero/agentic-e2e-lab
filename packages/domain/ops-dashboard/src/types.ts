@@ -33,13 +33,6 @@ export interface OpsMetric {
   intent: 'good' | 'warn' | 'bad' | 'neutral';
 }
 
-export interface OpsWorkflowScenario {
-  id: string;
-  title: string;
-  intent: string;
-  steps: string[];
-  expectedOutcome: string;
-}
 
 export interface OpsLocatorHints {
   searchInput: { testId: string };
