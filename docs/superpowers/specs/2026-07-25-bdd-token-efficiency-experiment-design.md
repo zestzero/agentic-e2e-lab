@@ -48,11 +48,13 @@ Both conditions receive identical goals, constraints, allowed output paths, mode
 
 Trials run sequentially in a deterministic interleaved order. Each starts with:
 
-- `codex exec --json --ephemeral`
+- `codex exec --json`
 - model `gpt-5.6-sol`
 - `model_reasoning_effort="medium"`
 - `--ignore-user-config`
 - `--sandbox workspace-write`
+
+Session persistence is required because repair turns use `codex exec resume <thread-id>`. The runner captures the complete JSONL stream under `.context`; Codex also retains its normal local session rollout so the thread can be resumed. The benchmark never copies authentication files or exposes a custom `CODEX_HOME` to subject commands.
 
 The runner records CLI version, model configuration, subject commit, prompt hash, condition, trial number, JSONL usage events, wall time, exit status, and evaluator results. It requires `--confirm-spend` before any model call. A failed trial is recorded without stopping later trials.
 
