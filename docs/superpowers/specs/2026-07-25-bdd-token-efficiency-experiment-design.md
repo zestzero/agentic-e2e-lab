@@ -18,7 +18,7 @@ Implementation starts on branch `tempo-marketing-bdd-benchmark`, created from th
 
 Retain the existing deterministic incident-response application as the complex subject. Its benchmark scope is the current four workflows: metrics, incident filtering, incident selection, and escalation validation/confirmation.
 
-Remove the exported BDD feature from the agent-visible Ops Dashboard subject. The BDD text becomes a benchmark-only prompt fixture so the without-BDD condition cannot discover it while exploring the repository. Existing deterministic reference tests remain in the main repository but are excluded from exported trial repositories.
+Remove exported BDD and workflow-scenario metadata from the agent-visible Ops Dashboard subject. The BDD text becomes a benchmark-only prompt fixture so the without-BDD condition cannot discover it while exploring the repository. The incident-selection scenario must select `Search indexing backlog`, not the already-selected default incident. Existing deterministic reference tests remain in the main repository but are excluded from exported trial repositories.
 
 ### Tempo Marketing
 
@@ -96,13 +96,13 @@ Ops Dashboard mutations:
 4. Empty escalation submission no longer shows required errors.
 5. Valid escalation submission no longer shows confirmation.
 
-Each mutation is applied independently after a passing baseline run and then fully restored. A mutation is killed when the baseline-passing suite exits nonzero against it. Before paid trials, subject-specific reference suites must pass their correct application and kill every mutation.
+Each mutation is applied independently after a passing baseline run and then fully restored. A mutation is killed only when the correct baseline passes, the mutant produces a Playwright assertion failure rather than an infrastructure failure, restoration hashes match, and a post-restoration baseline control passes. Before paid trials, subject-specific reference suites must pass their correct application and kill every mutation.
 
 ## Metrics And Conclusion Rules
 
 Primary metric:
 
-- tokens to qualification, summed across all attempted turns.
+- tokens to qualification, summed across all attempted turns for a qualifying trial.
 
 Secondary metrics:
 
@@ -115,7 +115,7 @@ Secondary metrics:
 - generated test file and line counts;
 - unauthorized-change count.
 
-The sanitized report shows every trial, per-condition distributions, and per-subject medians. Aggregate percentage change uses the macro-average of the two subject-level percentage changes so the complex subject does not dominate the simple subject.
+Every trial records tokens spent; failed trials have a null tokens-to-qualification value. The sanitized report shows every trial and per-condition spent-token distributions. Per-subject medians/deltas and their macro-average are computed only when all 12 trials qualify, so failed runs cannot be silently excluded from the comparison.
 
 The experiment assigns exactly one verdict:
 
