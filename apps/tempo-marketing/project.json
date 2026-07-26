@@ -1,0 +1,33 @@
+{
+  "name": "tempo-marketing",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/tempo-marketing/src",
+  "tags": ["scope:app", "type:frontend", "domain:tempo"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm --dir apps/tempo-marketing exec vite build --config vite.config.ts"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/tempo-marketing/tsconfig.json --noEmit"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint \"apps/tempo-marketing/**/*.{ts,tsx}\""
+      }
+    },
+    "e2e": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "playwright test -c apps/tempo-marketing/playwright.config.ts"
+      }
+    }
+  }
+}

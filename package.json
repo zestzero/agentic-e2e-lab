@@ -11,10 +11,11 @@
     "build": "nx run-many -t build --all",
     "typecheck": "nx run-many -t typecheck --all",
     "lint": "nx run-many -t lint --all",
-    "test": "nx test token-benchmark",
-    "e2e": "nx run-many -t e2e --projects=reddit-e2e-raw,ops-dashboard",
+    "test": "nx run-many -t test --projects=token-benchmark,agent-benchmark",
+    "e2e": "nx run-many -t e2e --projects=reddit-e2e-raw,ops-dashboard,tempo-marketing",
     "e2e:smoke": "nx e2e:smoke reddit-e2e-raw",
-    "benchmark:tokens": "nx benchmark token-benchmark"
+    "benchmark:tokens": "nx benchmark token-benchmark",
+    "benchmark:agents": "nx benchmark agent-benchmark"
   },
   "devDependencies": {
     "@eslint/js": "latest",

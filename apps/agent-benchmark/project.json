@@ -1,0 +1,39 @@
+{
+  "name": "agent-benchmark",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/agent-benchmark/src",
+  "tags": ["scope:app", "type:benchmark"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/agent-benchmark/tsconfig.json"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc -p apps/agent-benchmark/tsconfig.json --noEmit"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint \"apps/agent-benchmark/**/*.ts\""
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm exec nx build shared-metrics && tsc -p apps/agent-benchmark/tsconfig.json && node --test \"dist/apps/agent-benchmark/apps/agent-benchmark/src/**/*.test.js\""
+      }
+    },
+    "benchmark": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm exec nx build shared-metrics && tsc -p apps/agent-benchmark/tsconfig.json && node dist/apps/agent-benchmark/apps/agent-benchmark/src/cli.js"
+      }
+    }
+  }
+}

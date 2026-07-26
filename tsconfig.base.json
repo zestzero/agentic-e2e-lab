@@ -11,6 +11,7 @@
     "baseUrl": ".",
     "paths": {
       "@domain/ops-dashboard": ["packages/domain/ops-dashboard/src/index.ts"],
+      "@domain/tempo": ["packages/domain/tempo/src/index.ts"],
       "@shared/metrics": ["packages/shared/metrics/src/index.ts"],
       "@shared/playwright": ["packages/shared/playwright/src/index.ts"],
       "@domain/reddit": ["packages/domain/reddit/src/index.ts"]

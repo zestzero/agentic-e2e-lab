@@ -1,7 +1,5 @@
-export { opsDashboardFeature } from './bdd.js';
 export { opsIncidents, opsMetrics, opsUsers } from './data.js';
 export { opsDashboardLocators } from './locators.js';
-export { opsDashboardScenarios } from './scenarios.js';
 export type {
   IncidentSeverity,
   IncidentStatus,
@@ -9,6 +7,5 @@ export type {
   OpsLocatorHints,
   OpsMetric,
   OpsRole,
-  OpsUser,
-  OpsWorkflowScenario
+  OpsUser
 } from './types.js';
